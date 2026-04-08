@@ -1,0 +1,77 @@
+{
+  "name": "@shieldai-xyz/eliza-plugin",
+  "version": "0.1.0-alpha",
+  "description": "Runtime security and spend enforcement for ElizaOS agents. Powered by ShieldAI.",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "lint": "tsc --noEmit"
+  },
+  "keywords": [
+    "elizaos",
+    "elizaos-plugin",
+    "ai-agents",
+    "web3",
+    "security",
+    "shieldai",
+    "spend-limit",
+    "runtime-security",
+    "mantle",
+    "arbitrum"
+  ],
+  "author": "ShieldAI <contact@getshieldai.xyz>",
+  "license": "MIT",
+  "homepage": "https://getshieldai.xyz",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/shield-xyz-lab/eliza-plugin-shieldai"
+  },
+  "peerDependencies": {
+    "@elizaos/core": ">=0.1.0"
+  },
+  "dependencies": {
+    "@shieldai-xyz/sdk": "^0.1.0-alpha"
+  },
+  "devDependencies": {
+    "@elizaos/core": "latest",
+    "@types/node": "^20.0.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.0.0"
+  },
+  "agentConfig": {
+    "pluginType": "elizaos:plugin:1.0.0",
+    "pluginParameters": {
+      "SHIELDAI_RPC_URL": {
+        "type": "string",
+        "description": "RPC URL for the chain where SpendGuard.sol is deployed (e.g. Mantle or Arbitrum)"
+      },
+      "SHIELDAI_CONTRACT_ADDRESS": {
+        "type": "string",
+        "description": "SpendGuard.sol contract address. Mantle Sepolia: 0x7f875B92c772C48281a901C4BF32b53d6329fadC"
+      },
+      "SHIELDAI_AGENT_PRIVATE_KEY": {
+        "type": "string",
+        "description": "Private key of the agent wallet used to sign on-chain action logs"
+      },
+      "SHIELDAI_MAX_SPEND_USD": {
+        "type": "string",
+        "description": "Optional: maximum USD spend per action. Enforced before any token transfer."
+      },
+      "SHIELDAI_API_URL": {
+        "type": "string",
+        "description": "Optional: ShieldAI API endpoint. Default: https://api.getshieldai.xyz"
+      }
+    }
+  }
+}
